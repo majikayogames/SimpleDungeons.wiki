@@ -26,6 +26,8 @@ Emitted when the DungeonGenerator3D completes its generation.
 
 Emitted when the DungeonGenerato3D fails its generation, and no retries are left. If you properly construct your dungeon, this shouldn't happen. You can increase the max_retries or max_safe_iterations values if it is failing, but realistically it should never really need to retry more than once. If it is failing frequently, you may need to adjust your dungeon so rooms can separate and connect properly.
 
+### Functions
+
 ### Variables
 
 - `@export var room_scenes : Array[PackedScene]`
@@ -97,9 +99,6 @@ Emitted when the DungeonGenerato3D fails its generation, and no retries are left
 - `@export_range(0, 1000, 1, "or_greater", "suffix:ms") var visualize_generation_wait_between_iterations : int`
   - Wait time in milliseconds between generation iterations for visualization. Default is `100`.
 
-
-### Functions
-
 ## DungeonRoom3D API
 
 ### Signals
@@ -108,9 +107,36 @@ Emitted when the DungeonGenerato3D fails its generation, and no retries are left
 
 Emitted when the DungeonGenerator3D completes its generation. You can use this signal for example to hide unused door models and replace them with walls. See the script example in `addons/SimpleDungeons/sample_dungeons/with_dev_textures_rooms/corridor.tscn`. The RemoveUnusedDoors node contains a script which connects to the dungeon_done_generating signal to remove the door nodes. Another example is in `res://addons/SimpleDungeons/sample_dungeons/lowpoly_kit_1_rooms/corridor.gd`, where we have an inherited DungeonRoom3D class, which basically does the same thing just using an alternate method, you could do either one. But in the low poly kit corridor script, we also hook the dungeon_done_generating signal to remove unused collision pieces and hide unused door/wall models.
 
+### Functions
+
 ### Variables
 
-### Functions
+- `@export var size_in_voxels : Vector3i`
+  - Size of the room in voxel units. Default is `Vector3i(1, 1, 1)`.
+
+- `@export var voxel_scale : Vector3`
+  - Scale of each voxel in world units. Default is `Vector3(10, 10, 10)`.
+
+- `@export var min_count : int`
+  - Minimum number of this room type to spawn in the dungeon. Default is `2`.
+
+- `@export var max_count : int`
+  - Maximum number of this room type to spawn in the dungeon. Default is `5`.
+
+- `@export var is_stair_room : bool`
+  - If true, designates this room as a stair room for floor connections. Default is `false`.
+
+- `@export var force_align_with_grid_button : bool`
+  - Button to align the room's position and scale with the dungeon's voxel grid in the editor.
+
+- `@export var show_debug_in_editor : bool`
+  - If true, shows debug information in the editor. Default is `true`.
+
+- `@export var show_debug_in_game : bool`
+  - If true, shows debug information in the game. Default is `false`.
+
+- `@export var show_grid_aabb_with_doors : bool`
+  - If true, shows the grid's axis-aligned bounding box with doors for debugging. Default is `false`.
 
 ## Door class
 
