@@ -4,6 +4,16 @@ This wiki will document the API and basic usage. There is also a tutorial video 
 
 # Basic usage
 
+1. Clone this repo or download as a zip.
+2. Copy the contents of the addons folder to your project's addons directory.
+3. Enable the plugin in Project Settings > Plugins > SimpleDungeons.
+4. Add a new DungeonGenerator3D to your scene.
+5. Create the room scenes of your dungeon. All rooms must inherit DungeonRoom3D (you can create custom DungeonRoom3D classes as long as they inherit DungeonRoom3D).
+- Upon creating a DungeonRoom3D, you will see a voxel grid appear, and you can change the dimensions of the room in voxels ![image](https://github.com/majikayogames/SimpleDungeons/assets/152851004/36413ad3-ae6d-45d6-aa2f-4a98d43fb777)
+- To add doors to your dungeon room so it can be connected to the rest of the dungeon, add nodes with names prefixed by DOOR for required or DOOR? for optional ![image](https://github.com/majikayogames/SimpleDungeons/assets/152851004/758bc94d-0471-463a-bfa0-a0c969c48d6f)
+6. Create the corridor room scene of your dungeon. The corridor room must be 1x1x1 in voxels and have 4 optional doors, one on each side.
+7. Ensure the voxel scale of your DungeonGenerator3D matches the voxel scale on each of your DungeonRoom3Ds. If the voxel scale is not the same
+
 ## DungeonGenerator3D API
 
 ### Variables
