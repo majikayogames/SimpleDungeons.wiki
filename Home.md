@@ -20,6 +20,7 @@ This wiki will document the API and basic usage. There is also a tutorial video 
 
 signal done_generating()
 - Emitted when the DungeonGenerator3D completes its generation.
+
 signal generating_failed()
 - Emitted when the DungeonGenerato3D fails its generation, and no retries are left. If you properly construct your dungeon, this shouldn't happen. You can increase the max_retries or max_safe_iterations values if it is failing, but realistically it should never really need to retry more than once. If it is failing frequently, you may need to adjust your dungeon so rooms can separate and connect properly.
 
