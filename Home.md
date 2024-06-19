@@ -94,6 +94,10 @@ Returns an array of Door types. Door is a helper class in DungeonRoom3D. See the
 
 Returns an array of the Node3Ds which comprise the Door objects for the room. Every door has a corresponding Node3D prefixed by DOOR (required) or DOOR? (optional). The position of that door on the voxels of the room is dependent on that node's position within the room.
 
+#### `get_door_by_node(node : Node3D) -> Door`
+
+Given a door's Node3D, return the Door object. The door object has various helper functions, such as checking which other DungeonRoom3D it leads to, if any, which can be helpful for modifying the appearance of a DungeonRoom3D post generation.
+
 ### Variables
 
 - `@export var size_in_voxels : Vector3i` - Size of the room in voxel units. Default is `Vector3i(1, 1, 1)`.
@@ -108,8 +112,10 @@ Returns an array of the Node3Ds which comprise the Door objects for the room. Ev
 
 ## Door class
 
-The Door class is a helper class contained inside the DungeonRoom3D file.
+The Door class is a helper class contained inside the DungeonRoom3D file. There is a difference between the 'Door' class and door nodes. Door nodes are Node3Ds prefixed with DOOR (required) or DOOR? (optional). These govern the positions of the doors in voxel space. It is also important to note a 'door' doesn't have to be strictly a door. It is just a way of marking a wall of the DungeonRoom3D as being able to be pathfinded through via the AStar algorithm, or required to be pathfinded through.
 
 ### Variables
+
+
 
 ### Functions
