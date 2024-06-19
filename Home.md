@@ -78,6 +78,22 @@ Emitted when the DungeonGenerator3D completes its generation. You can use this s
 
 ### Functions
 
+#### `get_grid_aabbi(include_doors : bool) -> AABBi`
+
+Returns the integer AABBi (custom helper class) for this DungeonRoom3D as it lies on the DungeonGenerator3D grid. If include_doors is true, it will expand the AABBi to include all required doors. For stair rooms, all doors are considered to be required, I feel this makes more sense for stair rooms, to encourage them to be more likely to connect, as optional doors may end up flush with the dungeon grid borders and unable to connect two floors.
+
+#### `get_grid_pos() -> Vector3i`
+
+Alias of get_grid_aabbi(false).position.
+
+#### `get_doors() -> Array`
+
+Returns an array of Door types. Door is a helper class in DungeonRoom3D. See the further description of it below for how these may be used.
+
+#### `get_door_nodes() -> Array`
+
+Returns an array of the Node3Ds which comprise the Door objects for the room. Every door has a corresponding Node3D prefixed by DOOR (required) or DOOR? (optional). The position of that door on the voxels of the room is dependent on that node's position within the room.
+
 ### Variables
 
 - `@export var size_in_voxels : Vector3i` - Size of the room in voxel units. Default is `Vector3i(1, 1, 1)`.
