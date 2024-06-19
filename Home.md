@@ -28,6 +28,20 @@ Emitted when the DungeonGenerato3D fails its generation, and no retries are left
 
 ### Functions
 
+#### `generate(seed : int = int(generate_seed) if generate_seed.is_valid_int() else randi()) -> void`
+
+Call this function to begin the generation phase. It takes 1 optional parameter, the generation seed which must be an integer. If it is not provided, it will look to the property generate_seed which you can set in editor. If that is also not provided, it will just use a random integer for the generation. 
+
+One thing to note, the reason why generate_seed was set to be a string, I noticed sometimes Godot was not letting me put very large integers into int export properties, so I made it a string to avoid any glitchiness.
+
+#### `abort_generation() -> void`
+
+If currently generating, calling this function will abort the current generation and cause it to fail. This function is thread safe.
+
+#### `get_room_at_pos(grid_pos : Vector3i) -> DungeonRoom3D`
+
+After generating, you can call this function to check what DungeonRoom3D occupies a particular grid square/voxel. This might be useful for changing the appearance of a dungeon post generation.
+
 ### Variables
 
 - `@export var room_scenes : Array[PackedScene]` - Array of room scenes for the dungeon. Each must inherit `DungeonRoom3D`.
