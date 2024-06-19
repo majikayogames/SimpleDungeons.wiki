@@ -13,6 +13,8 @@ This wiki will document the API and basic usage. There is also a tutorial video 
 - To add doors to your dungeon room so it can be connected to the rest of the dungeon, add nodes with names prefixed by DOOR for required or DOOR? for optional ![image](https://github.com/majikayogames/SimpleDungeons/assets/152851004/758bc94d-0471-463a-bfa0-a0c969c48d6f)
 6. Create the corridor room scene of your dungeon. The corridor room must be 1x1x1 in voxels and have 4 optional doors, one on each side. The corridor room will be used when pathfinding, to connect all rooms together.
 7. Ensure the voxel scale of your DungeonGenerator3D matches the voxel scale on each of your DungeonRoom3Ds. If the voxel scale is not the same, the room Node3Ds will be scaled, perhaps even non-uniformly, so that the voxel scale matches. A warning will be printed in the console if your voxel scales do not match.
+8. Add all room scenes to your dungeon. You can select multiple in the Godot FileSystem tab and drag them onto the room scenes property on the DungeonRoom3D.
+9. Either call generate() manually on the DungeonGenerator3D or use the generate on ready checkbox to generate as soon as your level starts.
 
 ## DungeonGenerator3D API
 
