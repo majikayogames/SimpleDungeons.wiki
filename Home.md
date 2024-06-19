@@ -96,7 +96,7 @@ Returns an array of the Node3Ds which comprise the Door objects for the room. Ev
 
 #### `get_door_by_node(node : Node3D) -> Door`
 
-Given a door's Node3D, return the Door object. The door object has various helper functions, such as checking which other DungeonRoom3D it leads to, if any, which can be helpful for modifying the appearance of a DungeonRoom3D post generation.
+Given a door's Node3D, return the Door object. The door object has various helper functions, such as checking which other DungeonRoom3D it leads to, if any, which can be helpful for modifying the appearance of a DungeonRoom3D post generation. See below for a detailed list of functions/variables on the Door class.
 
 ### Variables
 
@@ -116,6 +116,14 @@ The Door class is a helper class contained inside the DungeonRoom3D file. There 
 
 ### Variables
 
-
+- `local_pos : Vector3i` - Door position in local voxel space (local to the room).
+- `grid_pos : Vector3i` - Door position in the parent DungeonGenerator3D's voxel space.
+- `exit_pos_local : Vector3i` - Door's exit position in local voxel space (local the room).
+- `exit_pos_grid : Vector3i` - Door's exit position in the parent DungeonGenerator3D's voxel space. Could maybe be used in conjunction with DungeonGenerator3D's **get_room_at_pos** function. But **Door.get_room_leads_to** is probably easier.
+- `optional : bool` - Whether the door is optional, or required to be connected.
+- `door_node : Node3D` - The placed Node3D (prefixed with DOOR or DOOR?) corresponding to the Door object.
 
 ### Functions
+
+- `fits_other_door(other_room_door : Door) -> bool` - Returns true if this door fits some other room's door.
+- `get_room_leads_to() -> DungeonRoom3D` - Returns the DungeonRoom3D this door leads to, if any. Will be null, if for example it is an optional door which does not lead to any room. In this case, you might want to hide the door model and change the collision shape of your final room.
