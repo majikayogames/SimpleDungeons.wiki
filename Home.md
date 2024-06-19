@@ -114,6 +114,16 @@ Given a door's Node3D, return the Door object. The door object has various helpe
 
 The Door class is a helper class contained inside the DungeonRoom3D.gd file. There is a difference between the 'Door' class and door nodes. Door nodes are Node3Ds prefixed with DOOR (required) or DOOR? (optional). These govern the positions of the doors in voxel space. It is also important to note a 'door' doesn't have to be strictly a door. It is just a way of marking a wall of the DungeonRoom3D as being able to be pathfinded through via the AStar algorithm, or required to be pathfinded through.
 
+### Functions
+
+#### `fits_other_door(other_room_door : Door) -> bool`
+
+Returns true if this door fits some other room's door.
+
+#### `get_room_leads_to() -> DungeonRoom3D`
+
+Returns the DungeonRoom3D this door leads to, if any. Will be null, if for example it is an optional door which does not lead to any room. In this case, you might want to hide the door model and change the collision shape of your final room.
+
 ### Variables
 
 - `local_pos : Vector3i` - Door position in local voxel space (local to the room).
@@ -122,8 +132,3 @@ The Door class is a helper class contained inside the DungeonRoom3D.gd file. The
 - `exit_pos_grid : Vector3i` - Door's exit position in the parent DungeonGenerator3D's voxel space. Could maybe be used in conjunction with DungeonGenerator3D's **get_room_at_pos** function. But **Door.get_room_leads_to** is probably easier.
 - `optional : bool` - Whether the door is optional, or required to be connected.
 - `door_node : Node3D` - The placed Node3D (prefixed with DOOR or DOOR?) corresponding to the Door object.
-
-### Functions
-
-- `fits_other_door(other_room_door : Door) -> bool` - Returns true if this door fits some other room's door.
-- `get_room_leads_to() -> DungeonRoom3D` - Returns the DungeonRoom3D this door leads to, if any. Will be null, if for example it is an optional door which does not lead to any room. In this case, you might want to hide the door model and change the collision shape of your final room.
