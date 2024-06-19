@@ -30,74 +30,29 @@ Emitted when the DungeonGenerato3D fails its generation, and no retries are left
 
 ### Variables
 
-- `@export var room_scenes : Array[PackedScene]`
-  - Array of room scenes for the dungeon. Each must inherit `DungeonRoom3D`.
-
-- `@export var corridor_room_scene : PackedScene`
-  - The corridor room scene, which must be 1x1x1 in voxels and used to connect rooms.
-
-- `@export var dungeon_size : Vector3i`
-  - Size of the dungeon in voxel units. Default is `Vector3i(10, 10, 10)`.
-
-- `@export var voxel_scale : Vector3`
-  - Scale of each voxel in world units. Default is `Vector3(10, 10, 10)`.
-
-- `@export var generate_seed : String`
-  - Seed for dungeon generation. Leave blank for a random seed.
-
-- `@export var generate_on_ready : bool`
-  - If true, generates the dungeon on the `Node3D`'s ready signal. Default is `true`.
-
-- `@export var max_retries : int`
-  - Maximum retries for dungeon generation. Default is `1`.
-
-- `@export var max_safe_iterations : int`
-  - Maximum iterations per stage in the generation loop. Default is `250`.
-
-- `@export var generate_threaded : bool`
-  - If true, generates the dungeon on a separate thread. Default is `false`.
-
-- `@export var editor_button_generate_dungeon : bool`
-  - Button to generate the dungeon in the editor.
-
-- `@export var abort_editor_button : bool`
-  - Button to abort the dungeon generation in the editor.
-
-- `@export var astar_heuristic : AStarHeuristics`
-  - Heuristic for AStar algorithm. Default is `AStarHeuristics.EUCLIDEAN`.
-
-- `@export var heuristic_scale : float`
-  - Scale for the heuristic used in AStar. Default is `1.0`.
-
-- `@export var corridor_cost_multiplier : float`
-  - Cost multiplier for corridors in pathfinding. Default is `0.25`.
-
-- `@export var room_cost_multiplier : float`
-  - Cost multiplier for rooms in pathfinding. Default is `0.25`.
-
-- `@export var room_cost_at_end_for_required_doors : float`
-  - Cost multiplier for rooms during final pathfinding stage. Default is `2.0`.
-
-- `@export var show_debug_in_editor : bool`
-  - If true, shows debug information in the editor. Default is `true`.
-
-- `@export var show_debug_in_game : bool`
-  - If true, shows debug information in the game. Default is `false`.
-
-- `@export var place_even_if_fail : bool`
-  - If true, places rooms even if generation fails. Default is `false`.
-
-- `@export var visualize_generation_progress : bool`
-  - If true, visualizes generation progress. Default is `false`.
-
-- `@export var hide_debug_visuals_for_all_generated_rooms : bool`
-  - If true, hides debug visuals after generation. Default is `true`.
-
-- `@export var cycle_debug_draw_when_press_n : bool`
-  - If true, cycles debug draw modes when `N` is pressed. Default is `false`.
-
-- `@export_range(0, 1000, 1, "or_greater", "suffix:ms") var visualize_generation_wait_between_iterations : int`
-  - Wait time in milliseconds between generation iterations for visualization. Default is `100`.
+- `@export var room_scenes : Array[PackedScene]` - Array of room scenes for the dungeon. Each must inherit `DungeonRoom3D`.
+- `@export var corridor_room_scene : PackedScene` - The corridor room scene, which must be 1x1x1 in voxels and used to connect rooms.
+- `@export var dungeon_size : Vector3i` - Size of the dungeon in voxel units. Default is `Vector3i(10, 10, 10)`.
+- `@export var voxel_scale : Vector3` - Scale of each voxel in world units. Default is `Vector3(10, 10, 10)`.
+- `@export var generate_seed : String` - Seed for dungeon generation. Leave blank for a random seed.
+- `@export var generate_on_ready : bool` - If true, generates the dungeon on the `Node3D`'s ready signal. Default is `true`.
+- `@export var max_retries : int` - Maximum retries for dungeon generation. Default is `1`.
+- `@export var max_safe_iterations : int` - Maximum iterations per stage in the generation loop. Default is `250`.
+- `@export var generate_threaded : bool` - If true, generates the dungeon on a separate thread. Default is `false`.
+- `@export var editor_button_generate_dungeon : bool` - Button to generate the dungeon in the editor.
+- `@export var abort_editor_button : bool` - Button to abort the dungeon generation in the editor.
+- `@export var astar_heuristic : AStarHeuristics` - Heuristic for AStar algorithm. Default is `AStarHeuristics.EUCLIDEAN`.
+- `@export var heuristic_scale : float` - Scale for the heuristic used in AStar. Default is `1.0`.
+- `@export var corridor_cost_multiplier : float` - Cost multiplier for corridors in pathfinding. Default is `0.25`.
+- `@export var room_cost_multiplier : float` - Cost multiplier for rooms in pathfinding. Default is `0.25`.
+- `@export var room_cost_at_end_for_required_doors : float` - Cost multiplier for rooms during final pathfinding stage. Default is `2.0`.
+- `@export var show_debug_in_editor : bool` - If true, shows debug information in the editor. Default is `true`.
+- `@export var show_debug_in_game : bool` - If true, shows debug information in the game. Default is `false`.
+- `@export var place_even_if_fail : bool` - If true, places rooms even if generation fails. Default is `false`.
+- `@export var visualize_generation_progress : bool` - If true, visualizes generation progress. Default is `false`.
+- `@export var hide_debug_visuals_for_all_generated_rooms : bool` - If true, hides debug visuals after generation. Default is `true`.
+- `@export var cycle_debug_draw_when_press_n : bool` - If true, cycles debug draw modes when `N` is pressed. Default is `false`.
+- `@export_range(0, 1000, 1, "or_greater", "suffix:ms") var visualize_generation_wait_between_iterations : int` - Wait time in milliseconds between generation iterations for visualization. Default is `100`.
 
 ## DungeonRoom3D API
 
@@ -111,32 +66,15 @@ Emitted when the DungeonGenerator3D completes its generation. You can use this s
 
 ### Variables
 
-- `@export var size_in_voxels : Vector3i`
-  - Size of the room in voxel units. Default is `Vector3i(1, 1, 1)`.
-
-- `@export var voxel_scale : Vector3`
-  - Scale of each voxel in world units. Default is `Vector3(10, 10, 10)`.
-
-- `@export var min_count : int`
-  - Minimum number of this room type to spawn in the dungeon. Default is `2`.
-
-- `@export var max_count : int`
-  - Maximum number of this room type to spawn in the dungeon. Default is `5`.
-
-- `@export var is_stair_room : bool`
-  - If true, designates this room as a stair room for floor connections. Default is `false`.
-
-- `@export var force_align_with_grid_button : bool`
-  - Button to align the room's position and scale with the dungeon's voxel grid in the editor.
-
-- `@export var show_debug_in_editor : bool`
-  - If true, shows debug information in the editor. Default is `true`.
-
-- `@export var show_debug_in_game : bool`
-  - If true, shows debug information in the game. Default is `false`.
-
-- `@export var show_grid_aabb_with_doors : bool`
-  - If true, shows the grid's axis-aligned bounding box with doors for debugging. Default is `false`.
+- `@export var size_in_voxels : Vector3i` - Size of the room in voxel units. Default is `Vector3i(1, 1, 1)`.
+- `@export var voxel_scale : Vector3` - Scale of each voxel in world units. Default is `Vector3(10, 10, 10)`.
+- `@export var min_count : int` - Minimum number of this room type to spawn in the dungeon. Default is `2`.
+- `@export var max_count : int` - Maximum number of this room type to spawn in the dungeon. Default is `5`.
+- `@export var is_stair_room : bool` - If true, designates this room as a stair room for floor connections. Default is `false`.
+- `@export var force_align_with_grid_button : bool` - Button to align the room's position and scale with the dungeon's voxel grid in the editor.
+- `@export var show_debug_in_editor : bool` - If true, shows debug information in the editor. Default is `true`.
+- `@export var show_debug_in_game : bool` - If true, shows debug information in the game. Default is `false`.
+- `@export var show_grid_aabb_with_doors : bool` - If true, shows the grid's axis-aligned bounding box with doors for debugging. Default is `false`.
 
 ## Door class
 
