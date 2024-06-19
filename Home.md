@@ -32,6 +32,20 @@ Emitted when the DungeonGenerato3D fails its generation, and no retries are left
 
 ## DungeonRoom3D API
 
+### Signals
+
+#### signal dungeon_done_generating()
+
+Emitted when the DungeonGenerator3D completes its generation. You can use this signal for example to hide unused door models and replace them with walls. See the script example in `addons/SimpleDungeons/sample_dungeons/with_dev_textures_rooms/corridor.tscn`. The RemoveUnusedDoors node contains a script which connects to the dungeon_done_generating signal to remove the door nodes. Another example is in `res://addons/SimpleDungeons/sample_dungeons/lowpoly_kit_1_rooms/corridor.gd`, where we have an inherited DungeonRoom3D class, which basically does the same thing just using an alternate method, you could do either one. But in the low poly kit corridor script, we also hook the dungeon_done_generating signal to remove unused collision pieces and doors.
+
+### Variables
+
+### Functions
+
+## Door class
+
+The Door class is a helper class contained inside the DungeonRoom3D file.
+
 ### Variables
 
 ### Functions
