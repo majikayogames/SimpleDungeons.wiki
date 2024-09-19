@@ -36,7 +36,7 @@ Call this function to begin the generation phase. It takes 1 optional parameter,
 
 One thing to note, the reason why generate_seed was set to be a string, I noticed sometimes Godot was not letting me put very large integers into int export properties, so I made it a string to avoid any glitchiness.
 
-Also, once all the DungeonRoom3Ds are spawned in, they will be contained in the RoomsContainer Node3D which is created as a direct child of the DungeonGenerator3D.
+Also, once all the DungeonRoom3Ds are spawned in, they will be contained in a Node3D with the name "RoomsContainer" which is created as a direct child of the DungeonGenerator3D.
 
 #### `abort_generation() -> void`
 
